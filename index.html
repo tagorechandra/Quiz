@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Python Type Conversion Quiz</title>
-<meta name="claude:search" content="A one-attempt Python type conversion quiz with 20 questions: 16 concept multiple-choice questions and 4 code questions. After submitting, a separate report card page shows the score, grade, breakdown and answer key, with a shareable report card image. Looks like an exam and certificate page.">
+<html lang="en"><head><meta charset="utf-8"><title>Python Operators Quiz</title>
+<meta name="claude:search" content="A one-attempt Python operators quiz with 15 timed questions covering arithmetic, comparison, assignment, logical, bitwise, membership and identity operators and precedence. 30 seconds per question. After finishing, a report card page shows the score, grade, breakdown and answer key, with a shareable image.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1c2030;--mu:#667;--bd:#dde1ec;--ac:#3b5bdb;--ok:#2b8a3e;--okb:#e6f6ea;--no:#c92a2a;--nob:#fdeaea;--cb:#1e2233;--ct:#e8ecff}
@@ -36,8 +36,8 @@ img.card{width:100%;max-width:360px;border-radius:14px;display:block;margin:10px
 </style></head><body><div class="w">
 
 <div id="vq" class="hid">
-<h1>🐍 Python Type Conversion Quiz</h1>
-<p class="sub">20 questions: 16 concept MCQs + 4 code questions. <b>One attempt only</b>, <b>30 seconds per question</b>.</p>
+<h1>🐍 Python Operators Quiz</h1>
+<p class="sub">15 questions: 5 concept MCQs + 10 code questions. <b>One attempt only</b>, <b>30 seconds per question</b>.</p>
 <div id="st"><div class="box"><label for="nm"><b>Your name</b> (shown on the report card)</label><br><input id="nm" class="nm" maxlength="30" placeholder="e.g. Asha"></div>
 <div class="box">⏱ Each question gets <b>30 seconds</b>. When time is up, the next question opens automatically. You can’t go back, and unanswered questions count as wrong.</div><button id="go">Start quiz</button></div>
 <div id="play" class="hid"><div class="bar"><span id="cnt"></span><span id="tm"></span><div class="pb"><i id="pb"></i></div></div>
@@ -58,28 +58,23 @@ img.card{width:100%;max-width:360px;border-radius:14px;display:block;margin:10px
 </div>
 <script>
 const Q=[
-{q:"What does int() do when given a float such as 7.9?",o:["Rounds to 8","Truncates toward zero, giving 7","Raises ValueError","Returns 7.9 unchanged"],a:1,e:"int() truncates toward zero; it never rounds."},
-{q:"bool is a subclass of which built-in type?",o:["str","float","int","object only"],a:2,e:"True behaves like 1 and False like 0 in numeric operations."},
-{q:"Which of these values is falsy?",o:["'0'","[0]","[]","'False'"],a:2,e:"Empty collections are falsy. Non-empty strings and lists are truthy, whatever they contain."},
-{q:"How does Python 3's round() treat an exact halfway value like 2.5?",o:["Always rounds up","Always rounds down","Rounds to the nearest even number","Raises an error"],a:2,e:"Ties-to-even: round(2.5) is 2 and round(3.5) is 4."},
-{q:"What is the difference between == and is?",o:["No difference","== compares values; is compares object identity","== compares identity; is compares values","is works only on numbers"],a:1,e:"Do not use 'is' to compare numbers or strings."},
-{q:"What is the type of 10 + 2.5?",o:["int","float","str","complex"],a:1,e:"Implicit conversion promotes the int to float."},
-{q:"Why does int('12.0') fail?",o:["Strings can never become ints","int() cannot parse a string containing a decimal point","12.0 is too large","Python forbids it only in Python 2"],a:1,e:"It raises ValueError. int(float('12.0')) works and returns 12."},
-{q:"What does the second argument of int('101', 2) specify?",o:["Number of digits","The base of the number in the string","Rounding mode","Minimum value"],a:1,e:"It is the base, so int('101', 2) is 5."},
-{q:"What does str(None) return?",o:["An empty string","The string 'None'","None","It raises TypeError"],a:1,e:"None is falsy, but str(None) is the text 'None'."},
-{q:"What is the type of 10 // 3 when both operands are ints?",o:["float","int","str","bool"],a:1,e:"Floor division of ints returns an int (3). 10 / 3 returns a float."},
-{q:"What does bytes('abc', 'utf-8') do?",o:["Converts to a list of ints","Encodes the text into a bytes object","Converts to hexadecimal text","Raises TypeError"],a:1,e:"The text is encoded using UTF-8, giving b'abc'."},
-{q:"What does tuple('abc') return?",o:["('abc')","('a', 'b', 'c')","(97, 98, 99)","['a', 'b', 'c']"],a:1,e:"A string is iterated character by character."},
-{q:"After y = list(x) where x is a list, how do x and y relate?",o:["They are the same object","They are separate objects with equal values","They share memory but differ in value","y is a tuple"],a:1,e:"list() builds a new list, so x == y is True but x is y is False."},
-{q:"Which function always rounds a float down to the next lower integer?",o:["int()","round()","math.floor()","abs()"],a:2,e:"For negatives, floor(-3.2) is -4, while int(-3.2) is -3."},
-{q:"What does set([1, 2, 2, 3]) guarantee?",o:["Sorted order","Duplicates are removed; order is not guaranteed","Original order is kept","Duplicates are kept"],a:1,e:"A set holds distinct values and is unordered."},
-{q:"What is bool('False')?",o:["False","True","ValueError","None"],a:1,e:"Any non-empty string is truthy, even the text 'False'."},
-{c:`print(int(-3.99), round(3.5), round(-3.5))`,q:"What is the output?",o:["-4 4 -4","-3 4 -4","-3 3 -3","-3 4 -3"],a:1,e:"int() truncates toward zero (-3); ties-to-even gives round(3.5)=4 and round(-3.5)=-4."},
-{c:`print(bool("0"), bool([0]), bool({}), bool(0.0))`,q:"What is the output?",o:["False False False False","True True False False","True False False False","True True True False"],a:1,e:"'0' and [0] are non-empty (truthy); {} and 0.0 are falsy."},
-{c:`x = "10.5"\nprint(int(x))`,q:"What happens when this runs?",o:["Prints 10","Prints 11","ValueError","TypeError"],a:2,e:"int() cannot parse a string with a decimal point. Use int(float(x))."},
-{c:`x = [1, 2, 2, 3, 3, 3]\nprint(len(set(x)), 10 // 4, True + True)`,q:"What is the output?",o:["6 2.5 2","3 2 2","3 2.5 1","3 2 1"],a:1,e:"set has 3 distinct values; 10 // 4 is 2; True + True is 2."}
+{q:"In the expression a + b, which part is the operator?",o:["a","+","b","a + b"],a:1,e:"The + symbol is the arithmetic operator. a and b are operands, and a + b is the complete expression."},
+{q:"Which operator returns the remainder after division?",o:["//","/","**","%"],a:3,e:"The modulus operator % returns the remainder. For example, 10 % 3 returns 1."},
+{c:`a = 17\nb = 5\nprint(a // b)`,q:"What is the output of this code?",o:["3.4","3","2","4"],a:1,e:"// performs floor division. 17 / 5 is 3.4, and floor division returns 3."},
+{c:`x = 10\ny = 2\nprint(x / y)`,q:"What is the output of this code?",o:["5","5.0","2.0","12"],a:1,e:"/ performs true division and returns a float, even when the result is a whole number."},
+{c:`print(2 ** 4)`,q:"What is the output of this code?",o:["6","8","16","24"],a:2,e:"** is exponentiation. 2 ** 4 means 2 × 2 × 2 × 2, which equals 16."},
+{c:`x = 10\nx += 5\nx *= 2\nprint(x)`,q:"What is the output of this code?",o:["20","25","30","15"],a:2,e:"x += 5 makes x 15, then x *= 2 makes it 30. These are compound assignment operators."},
+{q:"Which operator checks whether two values are equal?",o:["=","!=","==",">="],a:2,e:"== compares two values and returns True or False. = is used for assignment."},
+{q:"Which logical operator returns True only when both conditions are True?",o:["or","not","and","!="],a:2,e:"The and operator returns True only when both conditions evaluate to True."},
+{c:`age = 16\nmarks = 75\nprint(age >= 18 or marks >= 60)`,q:"What is the output of this code?",o:["False","True","75","Error"],a:1,e:"The age condition is False but the marks condition is True. or returns True if at least one condition is True."},
+{q:"Which operator checks whether a value exists inside a list, tuple or string?",o:["is","in","==","not"],a:1,e:"The membership operator in checks whether an element exists in a sequence. not in checks that it does not."},
+{c:`numbers = [10, 20, 30, 40]\nprint(20 in numbers)`,q:"What is the output of this code?",o:["False","20","True","Error"],a:2,e:"The value 20 exists in the list, so in returns True."},
+{c:`a = [1, 2, 3]\nb = a\nprint(a is b)`,q:"What is the output of this code?",o:["True","False","None","Error"],a:0,e:"is checks object identity. b = a makes both names refer to the same list, so the result is True."},
+{c:`print(5 & 3)`,q:"What is the output of this code?",o:["7","1","6","8"],a:1,e:"& is bitwise AND. 5 is 101 and 3 is 011; their AND is 001, which is 1."},
+{c:`x = 10\nprint(x << 1)`,q:"What is the output of this code?",o:["5","10","20","100"],a:2,e:"<< is left shift. Shifting 10 one place to the left gives 20."},
+{c:`print(10 + 5 * 2 ** 2)`,q:"What is the output of this code?",o:["60","30","25","40"],a:1,e:"Precedence: ** first (2 ** 2 = 4), then * (5 * 4 = 20), then + (10 + 20 = 30)."}
 ];
-const N=Q.length,L="ABCD",K="pyquiz-result-v1",$=id=>document.getElementById(id);
+const N=Q.length,L="ABCD",K="pyops-result-v1",$=id=>document.getElementById(id);
 let R=null;try{R=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
 const ans=Array(N).fill(-1);
 function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -89,7 +84,7 @@ if(d.c)s.append(mk("pre",0,d.c));s.append(mk("h3",0,d.q));
 d.o.forEach((o,j)=>{const l=mk("label","o"),r=document.createElement("input");r.type="radio";r.name="q"+i;
 r.onchange=()=>{ans[i]=j;save()};
 l.append(r,mk("span",0,L[j]+". "+o));s.append(l)});$("qs").append(s)})}
-let CUR=0,NAME="Anonymous",END=0,TI=null;const PK="pyquiz-progress-v1",SEC=30000;
+let CUR=0,NAME="Anonymous",END=0,TI=null;const PK="pyops-progress-v1",SEC=30000;
 function save(){try{localStorage.setItem(PK,JSON.stringify({name:NAME,ans,cur:CUR,end:END}))}catch(e){}}
 function show(){buildQuiz();$("cnt").textContent="Question "+(CUR+1)+" / "+N;$("sub").textContent=CUR===N-1?"Finish":"Next";tick()}
 function tick(){clearInterval(TI);const f=()=>{const ms=END-Date.now();$("tm").textContent="⏱ "+Math.max(0,Math.ceil(ms/1000))+"s";$("tm").style.color=ms<=10000?"var(--no)":"";$("pb").style.width=Math.max(0,ms/SEC*100)+"%";if(ms<=0)next()};f();TI=setInterval(f,200)}
@@ -108,10 +103,10 @@ function calc(){let sc=0,cs=0,ks=0;Q.forEach((d,i)=>{if(R.ans[i]===d.a){sc++;d.c
 function bar(l,v,m){return `<div>${l}: ${v}/${m}<b><i style="width:${v*100/m}%"></i></b></div>`}
 function report(){const r=calc(),h=$("hero");h.innerHTML="";
 const C=2*Math.PI*60;
-h.innerHTML=`<small>Python Type Conversion · Report Card</small><h2></h2>
+h.innerHTML=`<small>Python Operators · Report Card</small><h2></h2>
 <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="12"/><circle cx="75" cy="75" r="60" fill="none" stroke="#7ef0c5" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*r.p/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="76" text-anchor="middle" fill="#fff" font-size="34" font-weight="700">${r.sc}/${N}</text><text x="75" y="98" text-anchor="middle" fill="#fff" font-size="14" opacity=".8">${r.p}%</text></svg>
 <div style="font-weight:700;font-size:1.1rem">${grade(r.p)}</div>
-<div class="bars">${bar("Concept questions",r.cs,16)}${bar("Code questions",r.ks,4)}</div><div class="dots"></div>
+<div class="bars">${bar("Concept questions",r.cs,Q.filter(d=>!d.c).length)}${bar("Code questions",r.ks,Q.filter(d=>d.c).length)}</div><div class="dots"></div>
 <small style="display:block;margin-top:12px">${R.date}</small>`;
 h.querySelector("h2").textContent=R.name;
 const dd=h.querySelector(".dots");Q.forEach((d,i)=>dd.append(mk("span",R.ans[i]===d.a?"g":"",i+1)));
@@ -123,16 +118,16 @@ s.append(mk("div","ex","Key: "+L[d.a]+". "+d.e));rv.append(s)});
 $("cimg").src=card(r)}
 function card(r){const c=document.createElement("canvas");c.width=720;c.height=900;const x=c.getContext("2d");
 const g=x.createLinearGradient(0,0,720,900);g.addColorStop(0,"#1d1b4b");g.addColorStop(.55,"#3b2f8f");g.addColorStop(1,"#0e7490");x.fillStyle=g;x.fillRect(0,0,720,900);
-x.textAlign="center";x.fillStyle="rgba(255,255,255,.75)";x.font="600 24px system-ui,sans-serif";x.fillText("PYTHON TYPE CONVERSION · REPORT CARD",360,80);
+x.textAlign="center";x.fillStyle="rgba(255,255,255,.75)";x.font="600 24px system-ui,sans-serif";x.fillText("PYTHON OPERATORS · REPORT CARD",360,80);
 x.fillStyle="#fff";x.font="700 52px system-ui,sans-serif";x.fillText(R.name.slice(0,22),360,170);
 x.lineWidth=26;x.lineCap="round";x.strokeStyle="rgba(255,255,255,.2)";x.beginPath();x.arc(360,360,120,0,7);x.stroke();
 x.strokeStyle="#7ef0c5";x.beginPath();x.arc(360,360,120,-Math.PI/2,-Math.PI/2+2*Math.PI*r.p/100);x.stroke();
 x.fillStyle="#fff";x.font="700 80px system-ui,sans-serif";x.fillText(r.sc+"/"+N,360,380);x.font="600 28px system-ui,sans-serif";x.fillText(r.p+"%",360,420);
 x.font="700 38px system-ui,sans-serif";x.fillText(grade(r.p).replace(/[^\x00-\x7F]/g,"").trim(),360,570);
-x.font="26px system-ui,sans-serif";x.fillText("Concept "+r.cs+"/16   ·   Code "+r.ks+"/4",360,625);
+x.font="26px system-ui,sans-serif";x.fillText("Concept "+r.cs+"/"+Q.filter(d=>!d.c).length+"   ·   Code "+r.ks+"/"+Q.filter(d=>d.c).length,360,625);
 for(let i=0;i<N;i++){x.fillStyle=R.ans[i]===Q[i].a?"#30c48d":"#e5484d";x.beginPath();x.arc(110+(i%10)*55,710+Math.floor(i/10)*55,20,0,7);x.fill();x.fillStyle="#fff";x.font="600 17px system-ui,sans-serif";x.fillText(i+1,110+(i%10)*55,716+Math.floor(i/10)*55)}
 x.fillStyle="rgba(255,255,255,.7)";x.font="22px system-ui,sans-serif";x.fillText(R.date,360,860);return c.toDataURL("image/png")}
-function summary(){const r=calc();return R.name+" scored "+r.sc+"/"+N+" ("+r.p+"%) on the Python Type Conversion Quiz: "+grade(r.p).replace(/[^\x00-\x7F]/g,"").trim()+". Can you beat it? "+location.href.split("#")[0]}
+function summary(){const r=calc();return R.name+" scored "+r.sc+"/"+N+" ("+r.p+"%) on the Python Operators Quiz: "+grade(r.p).replace(/[^\x00-\x7F]/g,"").trim()+". Can you beat it? "+location.href.split("#")[0]}
 $("cpb").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("shm").style.color="var(--ok)";$("shm").textContent="Summary copied!"}catch(e){$("shm").style.color="var(--no)";$("shm").textContent="Copy blocked. Press and hold the image to save it instead."}};
 $("shb").onclick=async()=>{try{const b=await (await fetch($("cimg").src)).blob(),f=new File([b],"python-report-card.png",{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:summary()});else if(navigator.share)await navigator.share({text:summary()});else throw 0}
